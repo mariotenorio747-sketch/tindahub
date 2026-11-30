@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TindaHub - Online Shop</title>
+<style>
+  :root { --main:#ff6b00; --dark:#1b1b2f; --soft:#fff4eb; --gray:#f5f5f7; --text:#2b2b2b; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { font-family:Segoe UI, Arial, sans-serif; color:var(--text); line-height:1.6; background:#fff; }
+  a { text-decoration:none; color:inherit; }
+  ul { list-style:none; }
+
+  /* TOP BAR */
+  .topbar { background:var(--dark); color:#ddd; font-size:.85rem; text-align:center; padding:8px 10px; }
+
+  /* HEADER */
+  header { background:#fff; box-shadow:0 2px 10px rgba(0,0,0,.08); position:sticky; top:0; z-index:50; }
+  .head { max-width:1200px; margin:auto; padding:14px 20px; display:flex; align-items:center;
+          gap:20px; flex-wrap:wrap; justify-content:space-between; }
+  .logo { font-size:1.6rem; font-weight:800; color:var(--main); }
+  .logo span { color:var(--dark); }
+  .search { flex:1; min-width:220px; max-width:520px; display:flex; }
+  .search input { flex:1; padding:11px 16px; border:2px solid var(--main); border-right:none;
+                  border-radius:30px 0 0 30px; font:inherit; outline:none; }
+  .search button { background:var(--main); color:#fff; border:none; padding:0 22px;
+                   border-radius:0 30px 30px 0; cursor:pointer; font-weight:bold; }
+  .icons { display:flex; gap:18px; font-weight:600; }
+  .icons a:hover { color:var(--main); }
+  nav { background:var(--gray); }
+  nav ul { max-width:1200px; margin:auto; display:flex; gap:28px; padding:10px 20px; flex-wrap:wrap; }
+  nav a { font-weight:600; }
+  nav a:hover { color:var(--main); }
+
+  /* HERO */
+  .hero { background:linear-gradient(120deg,var(--dark),#3a2a6b); color:#fff; }
+  .hero-in { max-width:1200px; margin:auto; padding:80px 20px; display:flex; align-items:center;
+             justify-content:space-between; gap:30px; flex-wrap:wrap; }
+  .hero-text { max-width:560px; }
+  .tag { display:inline-block; background:var(--main); padding:4px 14px; border-radius:20px;
+         font-size:.8rem; font-weight:bold; margin-bottom:14px; }
+  .hero h1 { font-size:3rem; line-height:1.15; margin-bottom:14px; }
+  .hero h1 em { color:var(--main); font-style:normal; }
+  .hero p { margin-bottom:26px; color:#ddd; }
+  .btn { display:inline-block; background:var(--main); color:#fff; padding:13px 32px; border-radius:30px;
+         font-weight:bold; border:none; cursor:pointer; transition:.2s; }
+  .btn:hover { background:#e05d00; transform:translateY(-2px); }
+  .btn.outline { background:transparent; border:2px solid #fff; margin-left:10px; }
+  .btn.outline:hover { background:#fff; color:var(--dark); }
+  .hero-emoji { font-size:11rem; filter:drop-shadow(0 10px 20px rgba(0,0,0,.4)); }
+
+  /* BENEFITS STRIP */
+  .strip { max-width:1200px; margin:-35px auto 0; padding:0 20px; position:relative; }
+  .strip-box { background:#fff; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,.12);
+               display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .strip-item { padding:22px; text-align:center; border-right:1px solid #eee; }
+  .strip-item:last-child { border-right:none; }
+  .strip-item .ic { font-size:1.8rem; }
+  .strip-item h4 { font-size:1rem; }
+  .strip-item p { font-size:.85rem; color:#777; }
+
+  /* SECTIONS */
+  section { max-width:1200px; margin:auto; padding:70px 20px 20px; }
+  .title { text-align:center; margin-bottom:34px; }
+  .title h2 { font-size:2rem; color:var(--dark); }
+  .title p { color:#777; }
+  .title::after { content:""; display:block; width:60px; height:4px; background:var(--main);
+                  margin:10px auto 0; border-radius:4px; }
+
+  /* CATEGORIES */
+  .cats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:18px; }
+  .cat { background:var(--soft); border-radius:14px; text-align:center; padding:26px 10px; transition:.2s; }
+  .cat:hover { background:var(--main); color:#fff; transform:translateY(-5px); }
+  .cat .ic { font-size:2.6rem; }
+  .cat h4 { margin-top:6px; }
+
+  /* PRODUCTS */
+  .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; }
+  .product { border:1px solid #eee; border-radius:14px; overflow:hidden; background:#fff;
+             transition:.25s; position:relative; }
+  .product:hover { box-shadow:0 10px 24px rgba(0,0,0,.14); transform:translateY(-6px); }
+  .badge { position:absolute; top:12px; left:12px; background:#e63946; color:#fff; font-size:.75rem;
+           font-weight:bold; padding:3px 10px; border-radius:20px; }
+  .badge.new { background:#2a9d8f; }
+  .pimg { background:var(--gray); height:190px; display:flex; align-items:center;
+          justify-content:center; font-size:5rem; }
+  .pinfo { padding:16px; }
+  .pinfo .cat-name { font-size:.78rem; color:#999; text-transform:uppercase; letter-spacing:1px; }
+  .pinfo h3 { font-size:1.05rem; margin:4px 0; }
+  .stars { color:#ffb703; font-size:.9rem; }
+  .price { margin:8px 0 12px; }
+  .price b { font-size:1.3rem; color:var(--main); }
+  .price s { color:#aaa; margin-left:8px; font-size:.9rem; }
+  .pinfo .btn { width:100%; text-align:center; padding:10px; border-radius:10px; }
+
+  /* PROMO BANNER */
+  .promo { background:linear-gradient(120deg,var(--main),#ff9e00); color:#fff; border-radius:20px;
+           display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+           gap:20px; padding:44px 50px; }
+  .promo h2 { font-size:2.2rem; }
+  .promo .btn { background:#fff; color:var(--main); }
+  .promo .btn:hover { background:var(--dark); color:#fff; }
+  .promo .big { font-size:6rem; }
+
+  /* ABOUT / WHY US */
+  .why { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:24px; }
+  .why .box { background:var(--gray); padding:28px; border-radius:14px; text-align:center; }
+  .why .ic { font-size:2.4rem; }
+  .why h3 { margin:8px 0; color:var(--dark); }
+
+  /* STATS */
+  .stats { background:var(--dark); color:#fff; margin-top:70px; }
+  .stats-in { max-width:1200px; margin:auto; padding:46px 20px; display:grid; gap:20px;
+              grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); text-align:center; }
+  .stats b { display:block; font-size:2.4rem; color:var(--main); }
+
+  /* TESTIMONIALS */
+  .reviews { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; }
+  .review { background:#fff; border-left:5px solid var(--main); padding:24px; border-radius:12px;
+            box-shadow:0 4px 14px rgba(0,0,0,.08); }
+  .review p { font-style:italic; margin-bottom:12px; }
+  .review strong { color:var(--dark); }
+
+  /* NEWSLETTER */
+  .news { background:var(--soft); border-radius:20px; text-align:center; padding:50px 20px; }
+  .news h2 { color:var(--dark); margin-bottom:6px; }
+  .news form { display:flex; justify-content:center; gap:10px; margin-top:20px; flex-wrap:wrap; }
+  .news input { padding:13px 20px; border:1px solid #ddd; border-radius:30px; width:320px;
+                max-width:100%; font:inherit; }
+
+  /* CONTACT */
+  .contact { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px; }
+  .contact form { display:flex; flex-direction:column; gap:12px; }
+  .contact input, .contact textarea { padding:13px; border:1px solid #ccc; border-radius:10px; font:inherit; }
+  .contact li { margin-bottom:12px; }
+
+  /* FOOTER */
+  footer { background:var(--dark); color:#bbb; margin-top:70px; }
+  .foot { max-width:1200px; margin:auto; padding:50px 20px 30px; display:grid; gap:30px;
+          grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  footer h4 { color:#fff; margin-bottom:12px; }
+  footer li { margin-bottom:8px; }
+  footer a:hover { color:var(--main); }
+  .copy { text-align:center; border-top:1px solid #333; padding:18px; font-size:.85rem; }
+
+  @media (max-width:700px) {
+    .hero h1 { font-size:2.1rem; } .hero-emoji { font-size:6rem; }
+    .promo { padding:30px 24px; } .promo h2 { font-size:1.6rem; }
+    .strip-item { border-right:none; border-bottom:1px solid #eee; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">🚚 Libreng Delivery para sa orders na ₱1,000 pataas! | 📞 Hotline: 0912-345-6789</div>
+
+<header>
+  <div class="head">
+    <a href="#home" class="logo">Tinda<span>Hub</span></a>
+    <div class="search">
+      <input type="text" placeholder="Hanapin ang produkto...">
+      <button>Search</button>
+    </div>
+    <div class="icons">
+      <a href="#contact">👤 Account</a>
+      <a href="#products">❤️ Wishlist</a>
+      <a href="#products">🛒 Cart (0)</a>
+    </div>
+  </div>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#promo">Sale</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <div class="hero-in">
+    <div class="hero-text">
+      <span class="tag">🔥 BAGONG KOLEKSYON 2026</span>
+      <h1>Mamili Online, <em>Mura</em> at Mabilis!</h1>
+      <p>Libu-libong produkto na pwede mong i-order kahit nasaan ka. Siguradong quality, abot-kaya, at diretso sa pinto mo.</p>
+      <a href="#products" class="btn">Mamili Na</a>
+      <a href="#promo" class="btn outline">Tingnan ang Sale</a>
+    </div>
+    <div class="hero-emoji">🛍️</div>
+  </div>
+</div>
+
+<div class="strip">
+  <div class="strip-box">
+    <div class="strip-item"><div class="ic">🚚</div><h4>Mabilis na Delivery</h4><p>1–3 araw sa Metro Manila</p></div>
+    <div class="strip-item"><div class="ic">🔒</div><h4>Secure Payment</h4><p>GCash, Maya, Card, COD</p></div>
+    <div class="strip-item"><div class="ic">↩️</div><h4>7-Day Return</h4><p>Madaling refund at palit</p></div>
+    <div class="strip-item"><div class="ic">💬</div><h4>24/7 Support</h4><p>Handa kaming tumulong basta pa kutong</p></div>
+  </div>
+</div>
+
+<section id="categories">
+  <div class="title"><h2>Shop by Category</h2><p>Piliin ang gusto mo</p></div>
+  <div class="cats">
+    <a href="#products" class="cat"><div class="ic">👕</div><h4>Fashion</h4></a>
+    <a href="#products" class="cat"><div class="ic">📱</div><h4>Gadgets</h4></a>
+    <a href="#products" class="cat"><div class="ic">🏠</div><h4>Home</h4></a>
+    <a href="#products" class="cat"><div class="ic">💄</div><h4>Beauty</h4></a>
+    <a href="#products" class="cat"><div class="ic">🎮</div><h4>Gaming</h4></a>
+    <a href="#products" class="cat"><div class="ic">👟</div><h4>Sapatos</h4></a>
+  </div>
+</section>
+
+<section id="products">
+  <div class="title"><h2>Featured Products</h2><p>Pinakabenta ngayong buwan</p></div>
+  <div class="products">
+    <div class="product"><span class="badge">-30%</span><div class="pimg">👟</div>
+      <div class="pinfo"><div class="cat-name">Sapatos</div><h3>Running Shoes Pro</h3>
+      <div class="stars">★★★★★ <small>(128)</small></div>
+      <div class="price"><b>₱1,399</b><s>₱1,999</s></div><a href="#" class="btn">Add to Cart</a></div></div>
+
+    <div class="product"><span class="badge new">NEW</span><div class="pimg">🎧</div>
+      <div class="pinfo"><div class="cat-name">Gadgets</div><h3>Wireless Headphones</h3>
+      <div class="stars">★★★★☆ <small>(86)</small></div>
+      <div class="price"><b>₱899</b><s>₱1,299</s></div><a href="#" class="btn">Add to Cart</a></div></div>
+
+    <div class="product"><span class="badge">-20%</span><div class="pimg">⌚</div>
+      <div class="pinfo"><div class="cat-name">Fashion</div><h3>Smart Watch S5</h3>
+      <div class="stars">★★★★★ <small>(212)</small></div>
+      <div class="price"><b>₱1,599</b><s>₱1,999</s></div><a href="#" class="btn">Add to Cart</a></div></div>
+
+    <div class="product"><div class="pimg">👜</div>
+      <div class="pinfo"><div class="cat-name">Fashion</div><h3>Leather Sling Bag</h3>
+      <div class="stars">★★★★☆ <small>(64)</small></div>
+      <div class="price"><b>₱749</b></div><a href="#" class="btn">Add to Cart</a></div></div>
+
+    <div class="product"><span class="badge new">NEW</span><div class="pimg">🎮</div>
+      <div class="pinfo"><div class="cat-name">Gaming</div><h3>Gaming Controller</h3>
+      <div class="stars">★★★★★ <small>(97)</small></div>
+      <div class="price"><b>₱1,099</b><s>₱1,499</s></div><a href="#" class="btn">Add to Cart</a></div></div>
+
+    <div class="product"><span class="badge">-15%</span><div class="pimg">💡</div>
+      <div class="pinfo"><div class="cat-name">Home</div><h3>LED Desk Lamp</h3>
+      <div class="stars">★★★★☆ <small>(53)</small></div>
+      <div class="price"><b>₱425</b><s>₱499</s></div><a href="#" class="btn">Add to Cart</a></div></div>
+
+    <div class="product"><div class="pimg">🧴</div>
+      <div class="pinfo"><div class="cat-name">Beauty</div><h3>Skincare Set</h3>
+      <div class="stars">★★★★★ <small>(180)</small></div>
+      <div class="price"><b>₱599</b></div><a href="#" class="btn">Add to Cart</a></div></div>
+
+    <div class="product"><span class="badge">-25%</span><div class="pimg">📱</div>
+      <div class="pinfo"><div class="cat-name">Gadgets</div><h3>Power Bank 20,000mAh</h3>
+      <div class="stars">★★★★★ <small>(240)</small></div>
+      <div class="price"><b>₱675</b><s>₱899</s></div><a href="#" class="btn">Add to Cart</a></div></div>
+  </div>
+</section>
+
+<section id="promo">
+  <div class="promo">
+    <div>
+      <h2>12.12 MEGA SALE!</h2>
+      <p>Hanggang 50% off sa piling produkto. Gamitin ang code <b>TINDA50</b> sa checkout.</p><br>
+      <a href="#products" class="btn">Kunin ang Deal</a>
+    </div>
+    <div class="big">🎁</div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="title"><h2>Bakit TindaHub?</h2><p>Ang negosyong may malasakit sa customer</p></div>
+  <div class="why">
+    <div class="box"><div class="ic">✅</div><h3>100% Authentic</h3><p>Direktang galing sa supplier ang lahat ng produkto namin.</p></div>
+    <div class="box"><div class="ic">💰</div><h3>Pinakamurang Presyo</h3><p>Abot-kaya at may regular na sale at vouchers.</p></div>
+    <div class="box"><div class="ic">🤝</div><h3>Suportado ang Lokal</h3><p>Tumutulong kami sa mga maliliit na negosyong Pilipino.</p></div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-in">
+    <div><b>10,000+</b>Masayang Customers</div>
+    <div><b>500+</b>Produkto</div>
+    <div><b>50+</b>Partner Brands</div>
+    <div><b>4.8★</b>Average Rating</div>
+  </div>
+</div>
+
+<section id="reviews">
+  <div class="title"><h2>Sabi ng mga Customer</h2><p>Totoong feedback mula sa mga bumili</p></div>
+  <div class="reviews">
+    <div class="review"><p>"Mabilis dumating at maayos ang packaging. Sulit na sulit!"</p><strong>— Roberto Batongbakal., Quezon City</strong></div>
+    <div class="review"><p>"Original talaga ang gadgets at mura pa. Babalik ako ulit."</p><strong>— Juan Tuo., Cavite</strong></div>
+    <div class="review"><p>"Super bait ng customer service, agad sinagot ang tanong ko."</p><strong>— Naruto Uzumaki., Laguna</strong></div>
+  </div>
+</section>
+
+<section>
+  <div class="news">
+    <h2>📧 Mag-subscribe at Makakuha ng 10% Off</h2>
+    <p>Unang malalaman ang mga bagong sale at promo.</p>
+    <form onsubmit="alert('Salamat sa pag-subscribe!'); this.reset(); return false;">
+      <input type="email" placeholder="Ilagay ang email mo" required>
+      <button class="btn" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="title"><h2>Makipag-ugnayan</h2><p>May tanong? Message lang kayo!</p></div>
+  <div class="contact">
+    <ul>
+      <li>📍 <b>Address:</b> Tulo Taal., Batangas</li>
+      <li>📞 <b>Telepono:</b> 0912-345-6789</li>
+      <li>✉️ <b>Email:</b> support@tindahub.com</li>
+      <li>🕘 <b>Oras:</b> Lunes–Sabado, 9AM–6PM</li>
+    </ul>
+    <form onsubmit="alert('Natanggap na ang mensahe mo!'); this.reset(); return false;">
+      <input type="text" placeholder="Pangalan" required>
+      <input type="email" placeholder="Email" required>
+      <textarea rows="4" placeholder="Mensahe" required></textarea>
+      <button class="btn" type="submit">Ipadala</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot">
+    <div><h4>TindaHub</h4><p>Ang pinagkakatiwalaang online shop ng bawat Pilipino.</p></div>
+    <div><h4>Shop</h4><ul><li><a href="#">Fashion</a></li><li><a href="#">Gadgets</a></li><li><a href="#">Home</a></li><li><a href="#">Beauty</a></li></ul></div>
+    <div><h4>Customer Care</h4><ul><li><a href="#">Paano Mag-order</a></li><li><a href="#">Shipping Info</a></li><li><a href="#">Return Policy</a></li><li><a href="#">FAQs</a></li></ul></div>
+    <div><h4>Payment</h4><ul><li>💳 Credit/Debit Card</li><li>📲 GCash / Maya</li><li>💵 Cash on Delivery</li></ul></div>
+  </div>
+  <div class="copy">© 2026 TindaHub. Lahat ng karapatan ay nakalaan.</div>
+</footer>
+
+</body>
+</html>
