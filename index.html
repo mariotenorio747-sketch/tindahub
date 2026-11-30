@@ -9,12 +9,13 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Segoe UI,Arial,sans-serif;background:#f4f5f8;color:#2b2b2b}
+#errbox{display:none;background:#e63946;color:#fff;padding:10px;text-align:center;font-size:.9rem}
 header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.1);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .logo{font-size:1.5rem;font-weight:800;color:var(--m)}.logo span{color:var(--d)}
 .search{flex:1;min-width:180px}
 .search input{width:100%;padding:10px 16px;border:2px solid var(--m);border-radius:30px;font:inherit;outline:none}
-.cartbtn{background:var(--d);color:#fff;border:0;padding:10px 16px;border-radius:30px;font:inherit;cursor:pointer}
-.cartbtn b{background:var(--m);border-radius:20px;padding:1px 8px;margin-left:4px}
+.hbtn{background:var(--d);color:#fff;border:0;padding:10px 16px;border-radius:30px;font:inherit;cursor:pointer}
+.hbtn b{background:var(--m);border-radius:20px;padding:1px 8px;margin-left:4px}
 .hero{background:linear-gradient(rgba(20,20,43,.8),rgba(20,20,43,.8)),url("https://images.unsplash.com/photo-1441986300917-64674bd600d5?w=1200") center/cover,#14142b;color:#fff;padding:40px 20px;text-align:center}
 .hero h1{font-size:1.9rem;margin-bottom:8px}.hero h1 em{color:#ff9e00;font-style:normal}
 .btn{background:var(--m);color:#fff;border:0;padding:11px 24px;border-radius:25px;font:inherit;font-weight:bold;cursor:pointer;display:inline-block;text-decoration:none}
@@ -44,11 +45,11 @@ h2{text-align:center;color:var(--d);margin-bottom:6px}
 #none{display:none;text-align:center;padding:40px;color:#777}
 .promo{background:linear-gradient(120deg,#ff6b00,#ff9e00);color:#fff;border-radius:18px;padding:30px;text-align:center}
 .promo h2{color:#fff}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:center}
-.info div{background:#fff;padding:22px;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+.infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;text-align:center}
+.infos div{background:#fff;padding:22px;border-radius:14px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
 footer{background:var(--d);color:#bbb;text-align:center;padding:24px;margin-top:20px}
-#ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:90}
-#panel{position:fixed;top:0;right:-420px;width:380px;max-width:94%;height:100%;background:#fff;z-index:100;transition:.3s;box-shadow:-5px 0 20px rgba(0,0,0,.25);display:flex;flex-direction:column}
+#ov{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);display:none;z-index:90}
+#panel{position:fixed;top:0;right:-420px;width:380px;max-width:94%;height:100%;background:#fff;z-index:100;transition:right .3s;box-shadow:-5px 0 20px rgba(0,0,0,.25);display:flex;flex-direction:column}
 #panel.open{right:0}
 .ph{background:var(--d);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
 .ph button{background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
@@ -60,25 +61,31 @@ footer{background:var(--d);color:#bbb;text-align:center;padding:24px;margin-top:
 .qty button{width:26px;height:26px;border-radius:50%;border:1px solid #ccc;background:#fff;font-size:1rem;cursor:pointer}
 .ci .x{background:none;border:0;color:#e63946;font-size:1.2rem;cursor:pointer}
 .pf{padding:14px 16px;border-top:1px solid #eee;font-size:.92rem}
-.pf .row{display:flex;justify-content:space-between;margin-bottom:4px}
+.row{display:flex;justify-content:space-between;margin-bottom:4px;gap:10px}
 .pf .tot{font-size:1.15rem;font-weight:bold;margin:6px 0 10px}
 .code{display:flex;gap:6px;margin-bottom:10px}
 .code input{flex:1;padding:8px 12px;border:1px solid #ccc;border-radius:20px;font:inherit;min-width:0}
 .code button{padding:8px 14px}
 .pf .btn{width:100%}
-#co{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;align-items:center;justify-content:center;padding:16px}
-#co .box{background:#fff;border-radius:16px;padding:22px;width:420px;max-width:100%;max-height:92vh;overflow:auto}
-#co input,#co select,#co textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font:inherit;margin:5px 0 8px}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--d);color:#fff;padding:11px 22px;border-radius:30px;z-index:300;transition:.3s;max-width:90%;text-align:center}
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);z-index:150;align-items:center;justify-content:center;padding:16px}
+.modal .box{background:#fff;border-radius:16px;padding:22px;width:420px;max-width:100%;max-height:92vh;overflow:auto}
+.modal input,.modal select,.modal textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;font:inherit;margin:5px 0 8px}
+.modal hr{border:0;border-top:1px dashed #ccc;margin:10px 0}
+#payExtra{display:none;background:#fff4eb;padding:10px;border-radius:10px;font-size:.88rem;margin-bottom:8px}
+.ord{border:1px solid #eee;border-radius:10px;padding:10px;margin-bottom:10px;font-size:.9rem}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--d);color:#fff;padding:11px 22px;border-radius:30px;z-index:300;transition:transform .3s;max-width:90%;text-align:center}
 #toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 
+<div id="errbox"></div>
+
 <header>
   <span class="logo">Tinda<span>Hub</span></span>
   <div class="search"><input id="q" type="search" placeholder="Hanapin ang produkto..." autocomplete="off"></div>
-  <button class="cartbtn" id="openCart">🛒 Cart <b id="n">0</b></button>
+  <button class="hbtn" id="openOrders">📦 Orders</button>
+  <button class="hbtn" id="openCart">🛒 Cart <b id="n">0</b></button>
 </header>
 
 <div class="hero">
@@ -94,6 +101,7 @@ footer{background:var(--d);color:#bbb;text-align:center;padding:24px;margin-top:
   <div id="info"></div>
   <div class="grid" id="g"></div>
   <div id="none">😕 Walang nahanap na produkto. Subukan ang ibang salita.</div>
+  <noscript><p style="text-align:center;color:red">I-on ang JavaScript sa browser mo para makita ang mga produkto.</p></noscript>
 </section>
 
 <section>
@@ -102,18 +110,17 @@ footer{background:var(--d);color:#bbb;text-align:center;padding:24px;margin-top:
 
 <section>
   <h2>Bakit TindaHub?</h2><p class="sub">Ang negosyong may malasakit sa customer</p>
-  <div class="info">
+  <div class="infos">
     <div>✅<h3>100% Authentic</h3><p>Direkta sa supplier.</p></div>
     <div>💰<h3>Abot-kaya</h3><p>May regular na sale.</p></div>
     <div>🚚<h3>Libreng Delivery</h3><p>Para sa orders na ₱1,000 pataas.</p></div>
   </div>
 </section>
-
 <footer>© 2026 TindaHub. Lahat ng karapatan ay nakalaan.</footer>
 
 <div id="ov"></div>
 <div id="panel">
-  <div class="ph"><h3>🛒 Iyong Cart</h3><button id="closeCart">×</button></div>
+  <div class="ph"><h3>🛒 Your Cart</h3><button id="closeCart">×</button></div>
   <div id="items"></div>
   <div class="pf">
     <div class="code"><input id="promo" placeholder="Promo code"><button class="btn" id="applyCode">Apply</button></div>
@@ -125,178 +132,243 @@ footer{background:var(--d);color:#bbb;text-align:center;padding:24px;margin-top:
   </div>
 </div>
 
-<div id="co">
+<div class="modal" id="co">
   <div class="box">
     <h3>📦 Checkout</h3>
     <p id="coSum" style="margin:8px 0;color:#555"></p>
     <input id="cName" placeholder="Buong pangalan">
-    <input id="cPhone" placeholder="Cellphone number" type="tel">
+    <input id="cPhone" placeholder="Cellphone (09123456789)" type="tel">
     <textarea id="cAddr" rows="3" placeholder="Kumpletong address"></textarea>
     <select id="cPay">
       <option>Cash on Delivery</option><option>GCash</option><option>Maya</option><option>Credit/Debit Card</option>
     </select>
+    <div id="payExtra"></div>
     <button class="btn" style="width:100%" id="placeOrder">Place Order</button>
     <button class="btn" style="width:100%;background:#888;margin-top:8px" id="cancelCo">Kanselahin</button>
   </div>
 </div>
-<div id="toast"></div>
 
+<div class="modal" id="rc">
+  <div class="box"><div id="rcBody"></div>
+    <button class="btn" style="width:100%;margin-top:10px" id="closeRc">Okay, Salamat!</button>
+  </div>
+</div>
+
+<div class="modal" id="ord">
+  <div class="box"><h3 style="margin-bottom:10px">📦 Mga Order Ko</h3><div id="ordBody"></div>
+    <button class="btn" style="width:100%;background:#888" id="closeOrd">Isara</button>
+  </div>
+</div>
+
+<div id="toast"></div>
 <script>
 (function () {
-  var P = function (id) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=500&q=70"; };
-  var ICON = { Sapatos:"👟", Gadgets:"📱", Fashion:"👕", Gaming:"🎮", Beauty:"💄" 
-  var D = [
-    ["Running Shoes Pro","Sapatos",1399,1999,P("1542291026-7eec264c27ff")],
-    ["Casual Sneakers","Sapatos",949,1199,P("1491553895911-0055eca6402d")],
-    ["Court Sneakers","Sapatos",1250,0,P("1460353581641-37baddab0fa2")],
-    ["Street Runner","Sapatos",1099,1399,P("1549298916-b41d501d3772")],
-    ["Daily Walker Shoes","Sapatos",799,0,P("1595950653106-6c9ebd614d3a")],
-    ["Wireless Headphones","Gadgets",899,1299,P("1505740420928-5e560c06d30e")],
-    ["Power Bank 20,000mAh","Gadgets",675,899,P("1609091839311-d5365f9ff1c5")],
-    ["Smartphone X2","Gadgets",6999,7999,P("1511707171634-5f897ff02aa9")],
-    ["Smart Band Fit","Gadgets",1299,0,P("1546868871-7041f2a55e12")],
-    ["Bluetooth Earbuds","Gadgets",599,799,P("1572569511254-d8f925fe2cbb")],
-    ["Smart Watch S5","Fashion",1599,1999,P("1523275335684-37898b6baf30")],
-    ["Leather Sling Bag","Fashion",749,0,P("1548036328-c9fa89d128fa")],
-    ["Plain White Tee","Fashion",299,399,P("1521572163474-6864f9cf17ab")],
-    ["Black Graphic Tee","Fashion",349,0,P("1503342217505-b0a15ec3261c")],
-    ["Casual Polo Shirt","Fashion",499,650,P("1576566588028-4147f3842f27")],
-    ["Gaming Controller","Gaming",1099,1499,P("1511512578047-dfb367046420")],
-    ["Pro Gamepad","Gaming",1299,0,P("1593305841991-05c297ba4575")],
-    ["RGB Gaming Mouse","Gaming",549,749,P("1527814050087-3793815479db")],
-    ["Retro Console","Gaming",1899,2499,P("1550745165-9bc0b252726f")],
-    ["Mechanical Keyboard","Gaming",1499,0,P("1587829741301-dc798b83add3")],
-    ["Skincare Set","Beauty",599,0,P("1556228720-195a672e8a03")],
-    ["Face Serum","Beauty",399,499,P("1571781926291-c477ebfd024b")],
-    ["Matte Lipstick","Beauty",249,0,P("1596462502278-27bfdc403348")],
-    ["Makeup Brush Set","Beauty",450,600,P("1522335789203-aabd1fc54bc9")],
-    ["Perfume Spray","Beauty",699,899,P("1541643600914-78b084683601")]
-  ];
-  var products = D.map(function (d, i) {
-    return { id:i, name:d[0], cat:d[1], price:d[2], old:d[3], img:d[4], stars:4 + (i % 2), rev:40 + (i * 37) % 200 };
-  });
-
-  var $ = function (id) { return document.getElementById(id); };
-  var peso = function (n) { return "₱" + Math.round(n).toLocaleString("en-PH"); };
-  var cat = "Lahat", cart = {}, disc = 0;
-
-  function fallback(c, name) {
-    var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='500' height='400'><rect width='100%' height='100%' fill='#ffe9d6'/>" +
-      "<text x='50%' y='48%' font-size='110' text-anchor='middle' dominant-baseline='middle'>" + (ICON[c] || "🛍️") + "</text>" +
-      "<text x='50%' y='82%' font-size='26' text-anchor='middle' fill='#555' font-family='Arial'>" + name + "</text></svg>";
-    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  function showErr(m) {
+    var b = document.getElementById("errbox");
+    if (b) { b.style.display = "block"; b.textContent = "May error: " + m; }
   }
-  window.imgErr = function (el, id) {
-    el.onerror = null;
-    el.src = fallback(products[id].cat, products[id].name);
-  };
+  window.onerror = function (m, s, l) { showErr(m + " (line " + l + ")"); };
+  try {
+    var $ = function (id) { return document.getElementById(id); };
+    var peso = function (n) { return "\u20B1" + Math.round(n).toLocaleString("en-US"); };
+    var rep = function (s, n) { var r = ""; for (var i = 0; i < n; i++) r += s; return r; };
+    var U = function (id) { return "https://images.unsplash.com/photo-" + id + "?auto=format&fit=crop&w=500&q=70"; };
+    var ICON = { Sapatos: "\uD83D\uDC5F", Gadgets: "\uD83D\uDCF1", Fashion: "\uD83D\uDC55", Gaming: "\uD83C\uDFAE", Beauty: "\uD83D\uDC84" };
 
-
-  var cats = ["Lahat"];
-  products.forEach(function (p) { if (cats.indexOf(p.cat) < 0) cats.push(p.cat); });
-  cats.forEach(function (c) {
-    var b = document.createElement("button");
-    b.textContent = c;
-    if (c === cat) b.className = "on";
-    b.onclick = function () {
-      cat = c;
-      var all = $("f").children;
-      for (var i = 0; i < all.length; i++) all[i].className = all[i].textContent === c ? "on" : "";
-      render(true);
-    };
-    $("f").appendChild(b);
-  });
-
-  
-  function render(scroll) {
-    var q = $("q").value.toLowerCase().trim();
-    var list = products.filter(function (p) {
-      return (cat === "Lahat" || p.cat === cat) &&
-             (p.name.toLowerCase().indexOf(q) > -1 || p.cat.toLowerCase().indexOf(q) > -1);
-    });
-    $("info").textContent = q ? list.length + " resulta para sa \"" + $("q").value.trim() + "\"" : "";
-    $("none").style.display = list.length ? "none" : "block";
-    $("g").innerHTML = list.map(function (p) {
-      var off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
-      return '<div class="card">' + (off ? '<span class="tag">-' + off + '%</span>' : '') +
-        '<img src="' + p.img + '" alt="' + p.name + '" loading="lazy" onerror="imgErr(this,' + p.id + ')">' +
-        '<div class="in"><small>' + p.cat + '</small><h3>' + p.name + '</h3>' +
-        '<div class="st">' + "★".repeat(p.stars) + "☆".repeat(5 - p.stars) + ' <small>(' + p.rev + ')</small></div>' +
-        '<div class="pr"><b>' + peso(p.price) + '</b>' + (p.old ? '<s>' + peso(p.old) + '</s>' : '') + '</div>' +
-        '<button class="btn" onclick="addCart(' + p.id + ')">Add to Cart</button></div></div>';
-    }).join("");
-    if (scroll) {
-      var top = $("products").getBoundingClientRect().top;
-      if (top > 140 || top < -50) $("products").scrollIntoView({ behavior:"smooth" });
+    
+    var D = [
+      ["Running Shoes Pro","Sapatos",1399,1999,U("1542291026-7eec264c27ff")],
+      ["Casual Sneakers","Sapatos",949,1199,U("1491553895911-0055eca6402d")],
+      ["Court Sneakers","Sapatos",1250,0,U("1460353581641-37baddab0fa2")],
+      ["Street Runner","Sapatos",1099,1399,U("1549298916-b41d501d3772")],
+      ["Daily Walker Shoes","Sapatos",799,0,U("1595950653106-6c9ebd614d3a")],
+      ["Wireless Headphones","Gadgets",899,1299,U("1505740420928-5e560c06d30e")],
+      ["Power Bank 20,000mAh","Gadgets",675,899,U("1609091839311-d5365f9ff1c5")],
+      ["Smartphone X2","Gadgets",6999,7999,U("1511707171634-5f897ff02aa9")],
+      ["Smart Band Fit","Gadgets",1299,0,U("1546868871-7041f2a55e12")],
+      ["Bluetooth Earbuds","Gadgets",599,799,U("1572569511254-d8f925fe2cbb")],
+      ["Smart Watch S5","Fashion",1599,1999,U("1523275335684-37898b6baf30")],
+      ["Leather Sling Bag","Fashion",749,0,U("1548036328-c9fa89d128fa")],
+      ["Plain White Tee","Fashion",299,399,U("1521572163474-6864f9cf17ab")],
+      ["Black Graphic Tee","Fashion",349,0,U("1503342217505-b0a15ec3261c")],
+      ["Casual Polo Shirt","Fashion",499,650,U("1576566588028-4147f3842f27")],
+      ["Gaming Controller","Gaming",1099,1499,U("1511512578047-dfb367046420")],
+      ["Pro Gamepad","Gaming",1299,0,U("1593305841991-05c297ba4575")],
+      ["RGB Gaming Mouse","Gaming",549,749,U("1527814050087-3793815479db")],
+      ["Retro Console","Gaming",1899,2499,U("1550745165-9bc0b252726f")],
+      ["Mechanical Keyboard","Gaming",1499,0,U("1587829741301-dc798b83add3")],
+      ["Skincare Set","Beauty",599,0,U("1556228720-195a672e8a03")],
+      ["Face Serum","Beauty",399,499,U("1571781926291-c477ebfd024b")],
+      ["Matte Lipstick","Beauty",249,0,U("1596462502278-27bfdc403348")],
+      ["Makeup Brush Set","Beauty",450,600,U("1522335789203-aabd1fc54bc9")],
+      ["Perfume Spray","Beauty",699,899,U("1541643600914-78b084683601")]
+    ];
+    var products = [];
+    for (var i = 0; i < D.length; i++) {
+      products.push({ id: i, name: D[i][0], cat: D[i][1], price: D[i][2], old: D[i][3], img: D[i][4],
+                      stars: 4 + (i % 2), rev: 40 + (i * 37) % 200 });
     }
-  }
-  $("q").addEventListener("input", function () { render(true); });
-  $("q").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("q").blur(); render(true); } });
 
-  
-  function save() { try { localStorage.setItem("tindahub_cart", JSON.stringify(cart)); } catch (e) {} }
-  function load() { try { cart = JSON.parse(localStorage.getItem("tindahub_cart")) || {}; } catch (e) { cart = {}; } }
-  function openCart(o) { $("panel").classList.toggle("open", o); $("ov").style.display = o ? "block" : "none"; }
-  function toast(m) { var t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(function () { t.classList.remove("show"); }, 1800); }
+    var curCat = "Lahat", cart = {}, discount = 0, orders = [];
 
-  function totals() {
-    var sub = 0, count = 0;
-    Object.keys(cart).forEach(function (id) { sub += products[id].price * cart[id]; count += cart[id]; });
-    var d = Math.min(disc, sub);
-    var ship = sub === 0 ? 0 : ((sub - d) >= 1000 ? 0 : 80);
-    return { sub:sub, count:count, disc:d, ship:ship, total:sub - d + ship };
-  }
-  function drawCart() {
-    var ids = Object.keys(cart), t = totals();
-    $("items").innerHTML = ids.length ? ids.map(function (id) {
-      var p = products[id];
-      return '<div class="ci"><img src="' + p.img + '" onerror="imgErr(this,' + id + ')">' +
-        '<div class="t"><b>' + p.name + '</b><br>' + peso(p.price) +
-        '<div class="qty"><button onclick="chg(' + id + ',-1)">−</button><span>' + cart[id] + '</span><button onclick="chg(' + id + ',1)">+</button></div></div>' +
-        '<button class="x" onclick="rem(' + id + ')">🗑️</button></div>';
-    }).join("") : '<p style="text-align:center;color:#888;margin-top:40px">Walang laman ang cart mo.</p>';
-    $("n").textContent = t.count;
-    $("sub").textContent = peso(t.sub);
-    $("disc").textContent = "-" + peso(t.disc);
-    $("ship").textContent = t.ship ? peso(t.ship) : "LIBRE";
-    $("tot").textContent = peso(t.total);
-    save();
-  }
-  window.addCart = function (id) { cart[id] = (cart[id] || 0) + 1; drawCart(); toast("✅ " + products[id].name + " naidagdag!"); };
-  window.chg = function (id, d) { cart[id] += d; if (cart[id] <= 0) delete cart[id]; drawCart(); };
-  window.rem = function (id) { delete cart[id]; drawCart(); };
+    function fallback(c, name) {
+      var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='500' height='400'><rect width='100%' height='100%' fill='#ffe9d6'/>" +
+        "<text x='50%' y='48%' font-size='110' text-anchor='middle' dominant-baseline='middle'>" + (ICON[c] || "") + "</text>" +
+        "<text x='50%' y='82%' font-size='26' text-anchor='middle' fill='#555' font-family='Arial'>" + name + "</text></svg>";
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+    window.imgErr = function (el, id) { el.onerror = null; el.src = fallback(products[id].cat, products[id].name); };
 
-  $("openCart").onclick = function () { openCart(true); };
-  $("closeCart").onclick = function () { openCart(false); };
-  $("ov").onclick = function () { openCart(false); };
-  $("applyCode").onclick = function () {
-    var c = $("promo").value.trim().toUpperCase();
-    if (c === "TINDA50") { disc = 50; toast("🎉 ₱50 discount na-apply!"); }
-    else { disc = 0; toast("❌ Maling promo code"); }
+    function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    function fetchStore(k, d) { try { var r = JSON.parse(localStorage.getItem(k)); return r || d; } catch (e) { return d; } }
+    function toast(m) { var t = $("toast"); t.textContent = m; t.className = "show"; clearTimeout(t._t); t._t = setTimeout(function () { t.className = ""; }, 2000); }
+
+    // ---------- CATEGORIES ----------
+    var cats = ["Lahat"];
+    for (i = 0; i < products.length; i++) if (cats.indexOf(products[i].cat) < 0) cats.push(products[i].cat);
+    cats.forEach(function (c) {
+      var b = document.createElement("button");
+      b.textContent = c;
+      b.className = c === curCat ? "on" : "";
+      b.onclick = function () {
+        curCat = c;
+        var all = $("f").children;
+        for (var k = 0; k < all.length; k++) all[k].className = all[k].textContent === c ? "on" : "";
+        render(true);
+      };
+      $("f").appendChild(b);
+    });
+
+    // ---------- PRODUCTS + SEARCH ----------
+    function render(scroll) {
+      var q = $("q").value.toLowerCase().replace(/^\s+|\s+$/g, "");
+      var list = products.filter(function (p) {
+        return (curCat === "Lahat" || p.cat === curCat) &&
+               (p.name.toLowerCase().indexOf(q) > -1 || p.cat.toLowerCase().indexOf(q) > -1);
+      });
+      $("info").textContent = q ? list.length + " resulta para sa \"" + $("q").value + "\"" : list.length + " produkto";
+      $("none").style.display = list.length ? "none" : "block";
+      var html = "";
+      list.forEach(function (p) {
+        var off = p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+        html += '<div class="card">' + (off ? '<span class="tag">-' + off + '%</span>' : '') +
+          '<img src="' + p.img + '" alt="' + p.name + '" onerror="imgErr(this,' + p.id + ')">' +
+          '<div class="in"><small>' + p.cat + '</small><h3>' + p.name + '</h3>' +
+          '<div class="st">' + rep("\u2605", p.stars) + rep("\u2606", 5 - p.stars) + ' <small>(' + p.rev + ')</small></div>' +
+          '<div class="pr"><b>' + peso(p.price) + '</b>' + (p.old ? '<s>' + peso(p.old) + '</s>' : '') + '</div>' +
+          '<button class="btn" onclick="addCart(' + p.id + ')">Add to Cart</button></div></div>';
+      });
+      $("g").innerHTML = html;
+      if (scroll) {
+        var top = $("products").getBoundingClientRect().top;
+        if (top > 150 || top < -50) $("products").scrollIntoView({ behavior: "smooth" });
+      }
+    }
+    $("q").addEventListener("input", function () { render(true); });
+    $("q").addEventListener("keydown", function (e) { if (e.keyCode === 13) { e.preventDefault(); $("q").blur(); render(true); } });
+         function totals() {
+      var sub = 0, count = 0, id;
+      for (id in cart) { sub += products[id].price * cart[id]; count += cart[id]; }
+      var d = Math.min(discount, sub);
+      var ship = sub === 0 ? 0 : ((sub - d) >= 1000 ? 0 : 80);
+      return { sub: sub, count: count, disc: d, ship: ship, total: sub - d + ship };
+    }
+    function drawCart() {
+      var t = totals(), html = "", id;
+      for (id in cart) {
+        var p = products[id];
+        html += '<div class="ci"><img src="' + p.img + '" onerror="imgErr(this,' + id + ')">' +
+          '<div class="t"><b>' + p.name + '</b><br>' + peso(p.price) +
+          '<div class="qty"><button onclick="chg(' + id + ',-1)">\u2212</button><span>' + cart[id] +
+          '</span><button onclick="chg(' + id + ',1)">+</button></div></div>' +
+          '<button class="x" onclick="rem(' + id + ')">\uD83D\uDDD1\uFE0F</button></div>';
+      }
+      $("items").innerHTML = html || '<p style="text-align:center;color:#888;margin-top:40px">Walang laman ang cart mo.</p>';
+      $("n").textContent = t.count;
+      $("sub").textContent = peso(t.sub);
+      $("disc").textContent = "-" + peso(t.disc);
+      $("ship").textContent = t.ship ? peso(t.ship) : "LIBRE";
+      $("tot").textContent = peso(t.total);
+      store("th_cart", cart);
+    }
+    window.addCart = function (id) { cart[id] = (cart[id] || 0) + 1; drawCart(); toast("\u2705 " + products[id].name + " naidagdag!"); };
+    window.chg = function (id, d) { cart[id] += d; if (cart[id] <= 0) delete cart[id]; drawCart(); };
+    window.rem = function (id) { delete cart[id]; drawCart(); };
+    function openPanel(o) { $("panel").className = o ? "open" : ""; $("ov").style.display = o ? "block" : "none"; }
+    $("openCart").onclick = function () { openPanel(true); };
+    $("closeCart").onclick = function () { openPanel(false); };
+    $("ov").onclick = function () { openPanel(false); };
+    $("applyCode").onclick = function () {
+      var c = $("promo").value.replace(/\s/g, "").toUpperCase();
+      if (c === "TINDA50") { discount = 50; toast("\uD83C\uDF89 \u20B150 discount na-apply!"); }
+      else { discount = 0; toast("\u274C Maling promo code"); }
+      drawCart();
+    };
+
+    // ---------- CHECKOUT ----------
+    $("goCheckout").onclick = function () {
+      var t = totals();
+      if (!t.count) { toast("Walang laman ang cart!"); return; }
+      $("coSum").textContent = t.count + " item(s) \u2022 Total: " + peso(t.total);
+      $("co").style.display = "flex";
+    };
+    $("cancelCo").onclick = function () { $("co").style.display = "none"; };
+    $("cPay").onchange = function () {
+      var v = $("cPay").value, e = $("payExtra");
+      if (v === "GCash" || v === "Maya") { e.style.display = "block"; e.innerHTML = "Ipadala ang bayad sa <b>0912-345-6789</b> (TindaHub) at ilagay ang reference number sa ibaba.<input id='cRef' placeholder='Reference number'>"; }
+      else if (v === "Credit/Debit Card") { e.style.display = "block"; e.innerHTML = "<input id='cCard' placeholder='Card number (pang-practice lang)' maxlength='19'>"; }
+      else { e.style.display = "none"; e.innerHTML = ""; }
+    };
+    $("placeOrder").onclick = function () {
+      var n = $("cName").value.replace(/^\s+|\s+$/g, ""), ph = $("cPhone").value.replace(/\s/g, ""), a = $("cAddr").value.replace(/^\s+|\s+$/g, "");
+      if (!n || !ph || !a) { toast("Punan ang pangalan, number at address"); return; }
+      if (!/^(09|\+639)\d{9}$/.test(ph)) { toast("Maling cellphone number (hal. 09123456789)"); return; }
+      var pay = $("cPay").value;
+      if ((pay === "GCash" || pay === "Maya") && (!$("cRef") || !$("cRef").value)) { toast("Ilagay ang reference number"); return; }
+      var t = totals(), items = [], id;
+      for (id in cart) items.push({ name: products[id].name, qty: cart[id], price: products[id].price });
+      var no = "TH" + String(new Date().getTime()).slice(-7);
+      var order = { no: no, date: new Date().toLocaleString("en-PH"), name: n, phone: ph, addr: a, pay: pay, items: items, t: t, status: "Inihahanda" };
+      orders.unshift(order); store("th_orders", orders);
+      showReceipt(order);
+      cart = {}; discount = 0; $("promo").value = "";
+      $("cName").value = ""; $("cPhone").value = ""; $("cAddr").value = "";
+      $("co").style.display = "none"; openPanel(false); drawCart();
+    };
+    function receiptHTML(o) {
+      var h = "<h3>\u2705 Order Placed!</h3><p style='color:#555'>Order # <b>" + o.no + "</b><br>" + o.date + "</p><hr>";
+      o.items.forEach(function (x) { h += "<div class='row'><span>" + x.qty + " \u00D7 " + x.name + "</span><span>" + peso(x.qty * x.price) + "</span></div>"; });
+      h += "<hr><div class='row'><span>Subtotal</span><span>" + peso(o.t.sub) + "</span></div>" +
+           "<div class='row'><span>Discount</span><span>-" + peso(o.t.disc) + "</span></div>" +
+           "<div class='row'><span>Delivery</span><span>" + (o.t.ship ? peso(o.t.ship) : "LIBRE") + "</span></div>" +
+           "<div class='row' style='font-weight:bold;font-size:1.1rem'><span>Total</span><span>" + peso(o.t.total) + "</span></div><hr>" +
+           "<p><b>Payment:</b> " + o.pay + "<br><b>Ideliver kay:</b> " + o.name + " (" + o.phone + ")<br><b>Address:</b> " + o.addr + "<br><b>Status:</b> " + o.status + "</p>";
+      return h;
+    }
+    function showReceipt(o) { $("rcBody").innerHTML = receiptHTML(o); $("rc").style.display = "flex"; }
+    $("closeRc").onclick = function () { $("rc").style.display = "none"; };
+
+    // ---------- MY ORDERS ----------
+    $("openOrders").onclick = function () {
+      var h = "";
+      if (!orders.length) h = "<p style='text-align:center;color:#888;margin-bottom:10px'>Wala ka pang order.</p>";
+      orders.forEach(function (o) {
+        h += "<div class='ord'><b>#" + o.no + "</b> \u2022 " + o.status + "<br><small>" + o.date + "</small><br>" +
+             o.items.length + " item(s) \u2022 <b>" + peso(o.t.total) + "</b> \u2022 " + o.pay + "</div>";
+      });
+      $("ordBody").innerHTML = h;
+      $("ord").style.display = "flex";
+    };
+    $("closeOrd").onclick = function () { $("ord").style.display = "none"; };
+
+    cart = fetchStore("th_cart", {});
+    orders = fetchStore("th_orders", []);
+    for (var key in cart) if (!products[key]) delete cart[key];
+    render(false);
     drawCart();
-  };
-
-  
-  $("goCheckout").onclick = function () {
-    var t = totals();
-    if (!t.count) { toast("Walang laman ang cart!"); return; }
-    $("coSum").textContent = t.count + " item(s) • Total: " + peso(t.total);
-    $("co").style.display = "flex";
-  };
-  $("cancelCo").onclick = function () { $("co").style.display = "none"; };
-  $("placeOrder").onclick = function () {
-    var n = $("cName").value.trim(), ph = $("cPhone").value.trim(), a = $("cAddr").value.trim();
-    if (!n || !ph || !a) { toast("Punan ang lahat ng detalye"); return; }
-    var t = totals(), no = "TH" + Date.now().toString().slice(-6);
-    alert("✅ Salamat, " + n + "!\n\nOrder #: " + no + "\nTotal: " + peso(t.total) + "\nPayment: " + $("cPay").value +
-          "\nIdedeliver sa: " + a + "\n\nTatawagan ka namin sa " + ph + ".");
-    cart = {}; disc = 0; $("promo").value = "";
-    $("cName").value = $("cPhone").value = $("cAddr").value = "";
-    $("co").style.display = "none"; openCart(false); drawCart();
-  };
-
-  load(); render(false); drawCart();
+  } catch (e) { showErr(e.message); }
 })();
 </script>
 </body>
 </html>
+    
